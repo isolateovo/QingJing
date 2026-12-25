@@ -1,0 +1,24 @@
+SAFE AUDIT TEST RESULT: pass=135 fail=0 durationSec=16.47
+Constraints honored: no real user-file deletion (all sandbox dummy files self-created in %TEMP%); recycle bin 100% mocked; MemoryReleaser.Release called ONLY with pre-cancelled token (early return before any plan/handle/trim).
+
+All assertions passed.
+
+Notes:
+  - Junction 创建结果：成功
+  - 回收站测试全程使用内存 Mock，真实系统回收站从未调用 Empty。
+  - 本机只读候选计划：候选 91 个，受保护合计 368 个（前台 1、带顶层窗口 72、关键/内置保护 293、白名单 0），单次 BuildPlan 平均耗时 38 ms。未执行任何内存释放。
+  - 按本轮要求，全程未调用 MemoryReleaser.Release，也未执行真实 EmptyWorkingSet 清理。
+  - 新回收站查询实测：Ok=True 项目数=19406 大小=1.06 GB Error=
+  - 本机只读扫描结果：耗时 9.74 秒；低风险默认候选与各类候选总计 19725 个文件 / 1.60 GB；HandleCount 前后差 = -1。
+  -   [系统临时文件] 风险=Low 默认风险=Low 可清理=0 个 (0 B) 跳过项合计=1 Truncated=False
+  -   [用户临时文件] 风险=Low 默认风险=Low 可清理=265 个 (242.9 MB) 跳过项合计=1947 Truncated=True
+  -   [浏览器缓存] 风险=Low 默认风险=Low 可清理=45 个 (4.02 MB) 跳过项合计=5218 Truncated=False
+  -   [缩略图缓存] 风险=Low 默认风险=Low 可清理=0 个 (0 B) 跳过项合计=30 Truncated=False
+  -   [日志文件] 风险=Medium 默认风险=Medium 可清理=0 个 (0 B) 跳过项合计=2 Truncated=False
+  -   [更新残留] 风险=Medium 默认风险=Medium 可清理=9 个 (307.0 MB) 跳过项合计=2 Truncated=False
+  -   [回收站] 风险=High 默认风险=High 可清理=19406 个 (1.06 GB) 跳过项合计=0 Truncated=False
+  - DryRun 抽样路径存在性核对：DryRun 报告可清理合计 308 个 / 246.7 MB，样本路径存在 245 个、期间被系统/第三方临时自清消失 0 个（DryRun 本身零写入）。
+  - 注：有 52 个候选与某带窗口程序同名，属于该软件自身不持有顶层窗口的无窗口子进程（如启动器辅助组件）；内置保护名单已额外兜底主流平台。
+  - 正向清理验证仅删除本测试在临时沙箱内刚创建的 3 个 dummy 文件，未触碰任何用户文件。
+  - 长路径隔离测试目标长度 = 236（目录长度 178）
+  - 临时测试沙箱已清理（junction 采用非递归移除）。

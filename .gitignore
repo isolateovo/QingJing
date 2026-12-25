@@ -1,0 +1,14 @@
+# 运行数据与个人配置（绝不入库）
+dist/QingJing-data/
+QingJing-data/
+
+# 本地备份快照（仅本机回滚用）
+docs/_backup*/
+
+# 临时与构建产物
+.screenshots/
+*.tmp
+.vs/
+bin/
+obj/
+*.user

@@ -1,0 +1,9 @@
+轻净控制台 轻量性实测  2026-12-21 11:58:47
+系统：Microsoft Windows NT 10.0.26300.0 / .NET 10.0.10
+程序体积：234 KB（单文件，无额外 DLL）
+  [clean] 启动到可交互 584 ms；空闲 3s：工作集 1 MB / 私有 59.6 MB；空闲 8s：工作集 1.3 MB / 私有 59.6 MB；空闲 CPU（5s 平均，32 核）：0 %
+  [clean] 关闭窗口：CloseMainWindow=True，5 秒内退出=True，残留进程数=0
+  [memory] 启动到可交互 355 ms；空闲 3s：工作集 0.5 MB / 私有 59.5 MB；空闲 8s：工作集 15.1 MB / 私有 62.9 MB；空闲 CPU（5s 平均，32 核）：0.098 %
+  [memory] 持续空闲 12s 后：工作集 16.2 MB，私有 62.9 MB
+  [memory] 关闭窗口：CloseMainWindow=True，5 秒内退出=True，残留进程数=0
+内存释放实测（普通模式）：plan_candidates=36;plan_ws_mb=1261.5;plan_est_mb=756.9;protected_fg=1;protected_window=5;protected_critical=196;protected_list=0;inaccessible=7  before_avail_mb=5446;after_avail_mb=5606.3;before_used_pct=66.2;after_used_pct=65.2;freed_mb=160.3;trimmed=27;skipped=220;child_alive=True;elevated=False;self_ws_mb=4.7
